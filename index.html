@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#030e1d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>掌心圣诞 · Merry Christmas</title>
+  <link rel="icon" href="./tree.svg">
+  <script type="module" crossorigin src="./assets/index-BCDErKQQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C9927Tdr.css">
+</head>
+<body data-mode="home">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
+  <symbol id="music" viewBox="0 0 24 24"><path d="M9 17.5V5l11-2v12.5M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></symbol>
+  <symbol id="snow" viewBox="0 0 24 24"><path d="M12 1v22m-3-20 3 3 3-3m-6 18 3-3 3 3M2.5 6.5l19 11m-19 0 19-11M3 10l4-1-1-4m12 14-1-4 4-1m-18 0 4 1-1 4M18 5l-1 4 4 1"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><path d="M8 8.5a4 4 0 1 1 6 3.4c-1.6.8-2 1.6-2 3M12 18.7v.1" stroke-width="2"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 6.5h3L9 4h6l2 2.5h3A2 2 0 0 1 22 8.5v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="vid" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4"/></symbol>
+  <symbol id="magic" viewBox="0 0 24 24"><path d="M10 4Q10 13 2 14Q10 14 10 22Q11 14 18 14Q11 13 10 4ZM18 2v7M14.5 5.5h7M20 17v4m-2-2h4"/></symbol>
+</svg>
+<canvas id="stage" aria-label="圣诞树互动场景"></canvas>
+<video id="feed" autoplay muted playsinline webkit-playsinline></video>
+<div id="overlay">
+  <header>
+    <div class="brand"><img src="./tree.svg" alt="">掌心圣诞</div>
+    <button id="backBtn" class="round live" aria-label="返回首页"><svg><use href="#back"/></svg></button>
+    <nav>
+      <button id="musicBtn" class="round" aria-label="音乐和音效" aria-pressed="true"><svg><use href="#music"/></svg></button>
+      <button id="snowBtn" class="round" aria-label="飘雪" aria-pressed="true"><svg><use href="#snow"/></svg></button>
+      <button id="helpBtn" class="round" aria-label="玩法指南"><svg><use href="#help"/></svg></button>
+    </nav>
+  </header>
+  <h1 class="intro">Merry Christmas</h1>
+  <section class="intro actions">
+    <div class="prompt"><i></i>张开手掌，点亮你的圣诞树<i></i></div>
+    <button class="gold" id="start"><svg><use href="#cam"/></svg><span>开启后置摄像头</span></button>
+    <button id="try"><svg><use href="#play"/></svg>免摄像头体验</button>
+  </section>
+  <section class="live controls">
+    <div id="hint" role="status"></div>
+    <div class="row">
+      <button id="spell" class="round" aria-label="生成或消散"><svg><use href="#magic"/></svg></button>
+      <button id="photo" aria-label="拍照"><span></span></button>
+      <button id="record" class="round" aria-label="开始录像"><svg><use href="#vid"/></svg></button>
+    </div>
+  </section>
+  <div id="notice" role="status" hidden></div>
+</div>
+<dialog id="panel">
+  <button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+  <section id="guide" hidden>
+    <h2>玩法指南</h2>
+    <p>将手伸到手机背面，掌心朝向后置镜头，在画面下半部张开手掌。</p>
+    <dl>
+      <dt>张开手掌</dt><dd>星光从掌心涌出，长成圣诞树</dd>
+      <dt>移动手掌</dt><dd>树跟着手走，靠近镜头变大，远离变小</dd>
+      <dt>伸出食指</dt><dd>只伸食指，左右划动旋转树身</dd>
+      <dt>双手张开</dt><dd>拉开或靠近双手，微调大小</dd>
+      <dt>握紧拳头</dt><dd>让圣诞树散成星光</dd>
+    </dl>
+    <p>触屏也能玩。轻点画面生成或消散，拖动移动，双指缩放和旋转。电脑可用滚轮和 Shift 拖动。</p>
+    <p>拍照键左侧可切换树的状态，右侧可录像。音乐从首次互动开始。摄像头画面仅在本机处理。</p>
+    <button class="gold" id="understood">知道了</button>
+  </section>
+  <section id="problem" hidden>
+    <h2 id="problemTitle"></h2>
+    <p id="problemInfo"></p>
+    <button class="gold" id="fallback">免摄像头体验</button>
+    <button id="retry">重新开启</button>
+  </section>
+  <section id="result" hidden>
+    <h2 id="resultTitle"></h2>
+    <div id="media"></div>
+    <button class="gold" id="save">保存到设备</button>
+    <a download id="download">下载文件</a>
+  </section>
+</dialog>
+</body>
+</html>
